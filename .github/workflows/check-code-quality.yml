@@ -43,20 +43,18 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      # One step per check, so the failing one is clear (CI-4). The template
-      # has no tests: a project created from it adds them to this job, with
-      # the scripts of its language, so the required check keeps its name.
+      # One step per check, so the failing one is clear (CI-4).
       - name: Audit dependencies for high-severity advisories
         run: pnpm audit:dependencies
 
-      - name: Lint code, Markdown, JSON and shell scripts with ESLint
-        run: pnpm exec eslint --no-warn-ignored .
+      - name: Lint source, spelling, types and hooks
+        run: pnpm lint:check
 
       - name: Check formatting with Prettier
         run: pnpm fmt:check
 
-      - name: Check spelling with CSpell
-        run: pnpm lint:spelling
+      - name: Build package
+        run: pnpm build
 
-      - name: Validate the Lefthook configuration
-        run: pnpm validate:githooks
+      - name: Run tests with V8 coverage
+        run: pnpm test:coverage
