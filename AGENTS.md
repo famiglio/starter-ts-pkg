@@ -1,6 +1,6 @@
 # AGENTS.md
 
-This repository is the generic Famiglio starter: a language-neutral template.
+This repository is the Famiglio starter for single-package Node.js TypeScript libraries.
 The standards are in [`docs/standards/`](docs/standards/README.md). Read
 [CONTRIBUTING.md](CONTRIBUTING.md) for the whole workflow.
 
@@ -19,10 +19,12 @@ The standards are in [`docs/standards/`](docs/standards/README.md). Read
 | Install | `pnpm install`        |
 | Fix     | `pnpm lint+fmt:fix`   |
 | Check   | `pnpm lint+fmt:check` |
+| Test    | `pnpm test`           |
+| Build   | `pnpm build`          |
 | Commit  | `pnpm commit`         |
 
-- The template has no application code and no tests. A project created
-  from it adds the tools of its language, and a `test` script.
+- TypeScript source lives in `src/`; Vitest tests live in `tests/`.
+- Run `pnpm test:coverage` to measure coverage with Vitest's V8 provider.
 - ESLint lints Markdown, JSON, JSONC, JSON5, CSS, shell scripts, JavaScript
   and TypeScript: run `pnpm lint:fix` after editing any of them.
 - Never run `pnpm commit` from an agent: it waits for answers. Write the

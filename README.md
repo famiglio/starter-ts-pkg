@@ -1,23 +1,23 @@
-# starter
+# starter-ts-pkg
 
-The generic Famiglio starter: a language-neutral repository template with the
-baseline files, the editor settings, the commit and formatting checks, the CI
-workflows and the agent files of the
+The Famiglio starter for single-package, publishable Node.js TypeScript
+libraries. It includes a strict TypeScript build, a Vitest test suite with V8
+coverage, the shared quality tools, and the repository baseline from the
 [Famiglio standards](https://github.com/famiglio/rede).
 
-Use it for a project that none of the other starters fits. For a TypeScript
-package, a monorepo or a Next.js app, start from the matching starter instead.
+Use it to create a Node.js TypeScript library. For an app or a monorepo, start
+from the matching starter instead.
 
 ## Create a repository from it
 
 ```sh
-gh repo create <owner>/<name> --template famiglio/starter --private --clone
+gh repo create <owner>/<name> --template famiglio/starter-ts-pkg --private --clone
 cd <name>
 ```
 
-Then replace the name, the description and the license holder in this README
-and `LICENSE`, replace the vulnerability-reporting URL in `SECURITY.md` and
-`.github/ISSUE_TEMPLATE/config.yml`, and add the tools of your language.
+Then replace the package name, description and repository in `package.json`,
+and the license holder in `LICENSE`. Replace the vulnerability-reporting URL
+in `SECURITY.md` and `.github/ISSUE_TEMPLATE/config.yml`.
 
 ## Prerequisites
 
@@ -26,8 +26,8 @@ and `LICENSE`, replace the vulnerability-reporting URL in `SECURITY.md` and
 - [pnpm](https://pnpm.io/), the version in the `packageManager` field of
   [`package.json`](package.json)
 
-The Node.js tools check the formatting, the spelling and the commit messages
-of the whole repository, whatever language the project is written in.
+Node.js and pnpm versions are pinned in [`.nvmrc`](.nvmrc) and
+[`package.json`](package.json).
 
 [Development tools](docs/development-tools.md) explains how to install the
 optional local CLIs (CodeRabbit, Renovate and Socket) and lists their scripts.
@@ -36,8 +36,8 @@ optional local CLIs (CodeRabbit, Renovate and Socket) and lists their scripts.
 ## Set up
 
 ```sh
-gh repo clone famiglio/starter
-cd starter
+gh repo clone famiglio/starter-ts-pkg
+cd starter-ts-pkg
 pnpm install
 ```
 
@@ -47,25 +47,28 @@ to write a commit message with a prompt.
 
 ## Checks
 
-| Command                   | What it does                        |
-| ------------------------- | ----------------------------------- |
-| `pnpm lint+fmt:check`     | Every check, without changing files |
-| `pnpm lint+fmt:fix`       | Fixes what the tools can fix        |
-| `pnpm lint:check`         | Lints with ESLint and CSpell        |
-| `pnpm lint:fix`           | Fixes what ESLint can fix           |
-| `pnpm lint:spelling`      | Checks the spelling with CSpell     |
-| `pnpm fmt:check`          | Checks the formatting with Prettier |
-| `pnpm fmt:fix`            | Formats the files with Prettier     |
-| `pnpm audit:dependencies` | Reports high-severity advisories    |
+| Command                   | What it does                         |
+| ------------------------- | ------------------------------------ |
+| `pnpm lint+fmt:check`     | Every check, without changing files  |
+| `pnpm lint+fmt:fix`       | Fixes what the tools can fix         |
+| `pnpm lint:check`         | ESLint, CSpell, TypeScript and hooks |
+| `pnpm lint:types`         | Checks TypeScript types              |
+| `pnpm lint:fix`           | Fixes what ESLint can fix            |
+| `pnpm lint:spelling`      | Checks the spelling with CSpell      |
+| `pnpm fmt:check`          | Checks formatting with Prettier      |
+| `pnpm fmt:fix`            | Formats the files with Prettier      |
+| `pnpm test`               | Runs the Vitest suite                |
+| `pnpm test:coverage`      | Runs tests with V8 coverage          |
+| `pnpm build`              | Builds ESM and declaration files     |
+| `pnpm audit:dependencies` | Reports high-severity advisories     |
 
 CI runs the same checks on every pull request and push to `main`, with the
 pull request title and the workflows, in [`.github/workflows/`](.github/workflows/).
 
 ESLint lints Markdown, JSON, JSONC, JSON5, CSS, shell scripts, JavaScript and
 TypeScript, with the `recommended` configuration of `@famiglio/eslint-plugin`.
-
-The template has no tests: it holds no application code. Add a `test` script
-with the tools of your language.
+Source files live in `src/`; tests live in `tests/`. The package tarball
+contains only the built files in `dist/`.
 
 ## Repository settings
 
